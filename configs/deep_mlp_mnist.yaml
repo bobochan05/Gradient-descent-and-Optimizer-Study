@@ -1,0 +1,45 @@
+dataset:
+  name: mnist
+  data_dir: data
+  val_split: 0.1
+
+model:
+  type: deep_mlp
+  input_dim: 784
+  hidden_dims: [512, 512, 256, 256, 128]
+  output_dim: 10
+  activation: relu
+  dropout: 0.2
+  use_batchnorm: true
+  use_residual: true
+
+training:
+  epochs: 20
+  batch_size: 64
+  num_workers: 2
+  learning_rate: 0.001
+  lr: 0.001
+  seed: 42
+  device: auto
+
+optimizers:
+  - name: sgd
+    learning_rate: 0.001
+    weight_decay: 0.0
+  - name: adam
+    learning_rate: 0.001
+    weight_decay: 0.0
+
+logging:
+  output_dir: logs/deep_mlp_mnist
+  save_params_every: 1
+  save_metrics: true
+  save_parameter_trajectories: true
+  save_config: true
+
+contour:
+  grid_range: 1.0
+  grid_resolution: 30
+  max_batches: 50
+  log_scale: false
+  levels: 30

@@ -1,0 +1,63 @@
+dataset:
+  name: mnist
+  data_dir: data
+  val_split: 0.1
+
+model:
+  type: mlp
+  input_dim: 784
+  hidden_dims: [256, 128]
+  output_dim: 10
+  activation: relu
+  dropout: 0.0
+
+training:
+  epochs: 20
+  batch_size: 64
+  num_workers: 2
+  learning_rate: 0.001
+  seed: 42
+  device: auto
+  log_interval: 100
+  parameter_log_interval: 100
+
+optimizers:
+  - name: sgd
+    learning_rate: 0.001
+    momentum: 0.0
+    weight_decay: 0.0
+  - name: momentum
+    learning_rate: 0.001
+    momentum: 0.9
+    weight_decay: 0.0
+  - name: nesterov
+    learning_rate: 0.001
+    momentum: 0.9
+    weight_decay: 0.0
+  - name: adagrad
+    learning_rate: 0.001
+    weight_decay: 0.0
+  - name: rmsprop
+    learning_rate: 0.001
+    weight_decay: 0.0
+  - name: adam
+    learning_rate: 0.001
+    weight_decay: 0.0
+
+logging:
+  output_dir: logs
+  save_params_every: 1
+  save_metrics: true
+  save_parameter_trajectories: true
+  save_config: true
+
+contour:
+  grid_range: 1.0
+  grid_resolution: 30
+  max_batches: 50
+  log_scale: false
+  levels: 30
+
+sharpness:
+  rho: 0.05
+  num_batches: 20

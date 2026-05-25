@@ -1,0 +1,55 @@
+dataset:
+  name: cifar100
+  data_dir: data
+  val_split: 0.1
+
+model:
+  type: cnn
+  in_channels: 3
+  conv_layers:
+    - {out_channels: 64, kernel_size: 3, stride: 1, padding: 1, pool: false}
+    - {out_channels: 64, kernel_size: 3, stride: 1, padding: 1, pool: true}
+    - {out_channels: 128, kernel_size: 3, stride: 1, padding: 1, pool: false}
+    - {out_channels: 128, kernel_size: 3, stride: 1, padding: 1, pool: true}
+    - {out_channels: 256, kernel_size: 3, stride: 1, padding: 1, pool: true}
+  fc_dims: [512, 256]
+  output_dim: 100
+  activation: relu
+  dropout: 0.4
+
+training:
+  epochs: 40
+  batch_size: 128
+  num_workers: 2
+  learning_rate: 0.001
+  lr: 0.001
+  seed: 42
+  device: auto
+
+optimizers:
+  - name: sgd
+    learning_rate: 0.001
+    weight_decay: 0.0
+  - name: momentum
+    learning_rate: 0.001
+    weight_decay: 0.0
+  - name: adam
+    learning_rate: 0.001
+    weight_decay: 0.0
+  - name: adamw
+    learning_rate: 0.001
+    weight_decay: 0.01
+
+logging:
+  output_dir: logs/cifar100_cnn
+  save_params_every: 1
+  save_metrics: true
+  save_parameter_trajectories: true
+  save_config: true
+
+contour:
+  grid_range: 1.0
+  grid_resolution: 30
+  max_batches: 50
+  log_scale: false
+  levels: 30
